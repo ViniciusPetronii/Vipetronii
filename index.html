@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Petroni Almeida</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#0b0d12;
+  --glass:rgba(255,255,255,0.08);
+  --accent:#7dd3fc;
+  --text:#e5e7eb;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:Inter,system-ui,sans-serif;
+  background:radial-gradient(circle at 30% 20%,#1f2933,#020617);
+  color:var(--text);
+  overflow:hidden;
+}
+
+/* ---------- NAV ---------- */
+
+nav{
+  position:fixed;
+  top:30px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  gap:28px;
+  padding:14px 28px;
+  border-radius:50px;
+  backdrop-filter:blur(16px);
+  background:var(--glass);
+  z-index:10;
+}
+
+nav button{
+  background:none;
+  border:none;
+  color:white;
+  font-size:14px;
+  letter-spacing:.15em;
+  cursor:pointer;
+  opacity:.6;
+  transition:.4s;
+}
+
+nav button.active,
+nav button:hover{
+  opacity:1;
+  color:var(--accent);
+}
+
+/* ---------- PAGES ---------- */
+
+#app{
+  width:100vw;
+  height:100vh;
+  position:relative;
+}
+
+.page{
+  position:absolute;
+  inset:0;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  padding:120px 10vw 60px;
+  align-items:center;
+  opacity:0;
+  pointer-events:none;
+  transform:scale(1.05);
+  transition:
+    opacity .8s ease,
+    transform .8s ease;
+}
+
+.page.active{
+  opacity:1;
+  pointer-events:auto;
+  transform:scale(1);
+}
+
+/* ---------- TEXT ---------- */
+
+.content h1{
+  font-size:3.5rem;
+  font-weight:700;
+  line-height:1.1;
+}
+
+.content p{
+  margin-top:24px;
+  max-width:500px;
+  line-height:1.6;
+  color:#cbd5f5;
+}
+
+/* ---------- CARDS ---------- */
+
+.topics{
+  margin-top:40px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.topic{
+  padding:22px;
+  border-radius:18px;
+  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
+  backdrop-filter:blur(14px);
+  cursor:pointer;
+  transition:.4s;
+  position:relative;
+  overflow:hidden;
+}
+
+.topic::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at var(--x,50%) var(--y,50%),rgba(125,211,252,.25),transparent 60%);
+  opacity:0;
+  transition:.3s;
+}
+
+.topic:hover::after{opacity:1}
+.topic:hover{transform:translateY(-8px) scale(1.02)}
+
+/* ---------- IMAGE PANEL ---------- */
+
+.visual{
+  position:relative;
+  height:70vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.layer{
+  position:absolute;
+  width:420px;
+  height:580px;
+  border-radius:28px;
+  overflow:hidden;
+  box-shadow:0 40px 120px rgba(0,0,0,.5);
+  transition:transform 1s cubic-bezier(.2,.8,.2,1);
+}
+
+.layer img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transform:scale(1.2);
+}
+
+/* depth */
+
+.layer.back{transform:translate(-60px,40px) scale(.92);}
+.layer.mid{transform:translate(0,0);}
+.layer.front{transform:translate(60px,-40px) scale(1.05);}
+
+/* ---------- PARALLAX ---------- */
+
+.page.active .layer{
+  animation:float 10s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0) translateX(0) scale(1)}
+  50%{transform:translateY(-18px) translateX(6px) scale(1.02)}
+}
+
+/* ---------- MOBILE ---------- */
+
+@media(max-width:900px){
+  .page{
+    grid-template-columns:1fr;
+    gap:50px;
+    overflow:auto;
+  }
+  body{overflow:auto}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <button class="active" data-page="home">HOME</button>
+  <button data-page="services">SERVIÇOS</button>
+  <button data-page="projects">PROJETOS</button>
+  <button data-page="contact">CONTATO</button>
+</nav>
+
+<div id="app">
+
+  <!-- HOME -->
+  <section class="page active" id="home">
+
+    <div class="content">
+      <h1>Experiência digital<br>realmente interativa.</h1>
+      <p>
+        Um site com animações suaves, imagens em movimento
+        e transições cinematográficas entre páginas.
+      </p>
+
+      <div class="topics">
+        <div class="topic">Design Premium</div>
+        <div class="topic">Animações Avançadas</div>
+        <div class="topic">Performance</div>
+      </div>
+    </div>
+
+    <div class="visual">
+      <div class="layer back">
+        <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?q=80&w=1200" />
+      </div>
+      <div class="layer mid">
+        <img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?q=80&w=1200" />
+      </div>
+      <div class="layer front">
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200" />
+      </div>
+    </div>
+
+  </section>
+
+  <!-- SERVICES -->
+  <section class="page" id="services">
+
+    <div class="content">
+      <h1>Serviços</h1>
+      <p>
+        Desenvolvimento de interfaces interativas,
+        sistemas modernos e experiências visuais ricas.
+      </p>
+
+      <div class="topics">
+        <div class="topic">Front-end interativo</div>
+        <div class="topic">Automação</div>
+        <div class="topic">Integrações</div>
+      </div>
+    </div>
+
+    <div class="visual">
+      <div class="layer mid">
+        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200"/>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="page" id="projects">
+
+    <div class="content">
+      <h1>Projetos</h1>
+      <p>
+        Aplicações modernas, dashboards animados,
+        sistemas integrados e experiências web.
+      </p>
+
+      <div class="topics">
+        <div class="topic">APIs</div>
+        <div class="topic">Dashboards</div>
+        <div class="topic">Plataformas</div>
+      </div>
+    </div>
+
+    <div class="visual">
+      <div class="layer mid">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1200"/>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+  <section class="page" id="contact">
+
+    <div class="content">
+      <h1>Contato</h1>
+      <p>
+        Entre em contato para criar uma experiência
+        digital elegante e totalmente interativa.
+      </p>
+
+      <div class="topics">
+        <div class="topic">E-mail</div>
+        <div class="topic">WhatsApp</div>
+        <div class="topic">Briefing</div>
+      </div>
+    </div>
+
+    <div class="visual">
+      <div class="layer mid">
+        <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1200"/>
+      </div>
+    </div>
+
+  </section>
+
+</div>
+
+<script>
+const buttons = document.querySelectorAll("nav button");
+const pages = document.querySelectorAll(".page");
+
+buttons.forEach(btn=>{
+  btn.addEventListener("click",()=>{
+
+    buttons.forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+
+    const target = btn.dataset.page;
+
+    pages.forEach(p=>{
+      p.classList.toggle("active", p.id === target);
+    });
+  });
+});
+
+/* movimento das imagens com mouse */
+
+document.addEventListener("mousemove", e=>{
+  const cx = window.innerWidth/2;
+  const cy = window.innerHeight/2;
+
+  const dx = (e.clientX - cx)/30;
+  const dy = (e.clientY - cy)/30;
+
+  document.querySelectorAll(".page.active .layer").forEach((layer,i)=>{
+    const depth = (i+1)*8;
+    layer.style.transform =
+      `translate(${dx/depth}px, ${dy/depth}px)`;
+  });
+});
+
+/* efeito de luz nos cards */
+
+document.querySelectorAll(".topic").forEach(card=>{
+  card.addEventListener("mousemove",e=>{
+    const r = card.getBoundingClientRect();
+    card.style.setProperty("--x", e.clientX - r.left + "px");
+    card.style.setProperty("--y", e.clientY - r.top + "px");
+  });
+});
+</script>
+
+</body>
+</html>
